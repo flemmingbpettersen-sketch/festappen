@@ -1,1 +1,3342 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<title>Festappen</title>
 
+<style>
+:root{
+  --bg:#0b1220;
+  --panel:#172033;
+  --gold:#ffcf5a;
+  --text:#fff;
+  --muted:#b9c3d6;
+  --green:#24966a;
+  --red:#c13c52;
+  --orange:#d47a25;
+  --purple:#7550bd;
+  --blue:#2879b9;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:radial-gradient(circle at top,#1c2943 0,#0b1220 48%,#070b13 100%);
+  color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+
+.app{
+  max-width:560px;
+  margin:auto;
+  padding:18px 16px 50px;
+}
+
+.hero{
+  text-align:center;
+  padding:18px 8px 20px;
+}
+
+.hero .logo{font-size:52px}
+
+.hero h1{
+  margin:3px 0;
+  color:var(--gold);
+  font-size:34px;
+}
+
+.hero p{
+  margin:4px 0;
+  color:var(--muted);
+}
+
+.party-badge{
+  display:inline-block;
+  margin-top:12px;
+  padding:8px 14px;
+  border:1px solid #ffffff22;
+  border-radius:999px;
+  background:#ffffff0d;
+  color:var(--gold);
+  font-weight:800;
+}
+
+.section-label{
+  margin:20px 2px 9px;
+  color:var(--gold);
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:1.5px;
+}
+
+.menu{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.card{
+  border:1px solid #ffffff18;
+  border-radius:19px;
+  padding:19px 10px;
+  text-align:center;
+  background:var(--panel);
+  box-shadow:0 10px 24px #00000028;
+  cursor:pointer;
+}
+
+.card:active{transform:scale(.98)}
+
+.wide{grid-column:span 2}
+
+.green{background:linear-gradient(135deg,#176347,#24966a)}
+.red{background:linear-gradient(135deg,#8f273a,#c13c52)}
+.orange{background:linear-gradient(135deg,#9a5419,#d47a25)}
+.purple{background:linear-gradient(135deg,#51348a,#7550bd)}
+.blue{background:linear-gradient(135deg,#20587f,#2879b9)}
+
+.icon{font-size:31px}
+.card b{display:block;margin-top:5px}
+.card small{color:#e2e7f0}
+
+.box{
+  display:none;
+  margin-top:14px;
+  padding:18px;
+  background:#111a2b;
+  border:1px solid #ffffff16;
+  border-radius:20px;
+}
+
+.box.active{display:block}
+
+.box h2{
+  color:var(--gold);
+  margin:0 0 8px;
+}
+
+.box p{color:var(--muted)}
+
+label{
+  display:block;
+  color:var(--gold);
+  font-size:12px;
+  font-weight:900;
+  margin:12px 0 5px;
+}
+
+input,select,textarea{
+  width:100%;
+  padding:13px;
+  border:0;
+  border-radius:12px;
+  background:#f8fafc;
+  color:#152033;
+  font-size:16px;
+}
+
+textarea{
+  min-height:88px;
+  resize:vertical;
+}
+
+.btn{
+  width:100%;
+  padding:14px;
+  margin-top:10px;
+  border:0;
+  border-radius:13px;
+  background:var(--gold);
+  color:#182134;
+  font-size:16px;
+  font-weight:900;
+  cursor:pointer;
+}
+
+.btn.danger{
+  background:#b93349;
+  color:#fff;
+}
+
+.btn:disabled{opacity:.45}
+
+.row{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:10px 0;
+  border-bottom:1px solid #ffffff12;
+}
+
+.grow{flex:1}
+
+.pill{
+  padding:5px 9px;
+  border-radius:999px;
+  background:#ffffff12;
+  color:var(--gold);
+  font-weight:800;
+}
+
+.score-controls{
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+
+.mini{
+  width:36px;
+  height:36px;
+  border:0;
+  border-radius:9px;
+  font-size:20px;
+  font-weight:900;
+}
+
+.plus{background:var(--gold)}
+.minus{background:#a93044;color:#fff}
+
+.message{
+  min-height:24px;
+  margin-top:12px;
+  color:var(--gold);
+  font-weight:800;
+  text-align:center;
+}
+
+.two{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+
+.game-panel{
+  margin-top:14px;
+  padding:15px;
+  background:#ffffff0a;
+  border-radius:16px;
+  text-align:center;
+}
+
+.big{
+  font-size:66px;
+  color:var(--gold);
+  font-weight:950;
+}
+
+.wheel-wrap{
+  position:relative;
+  max-width:340px;
+  margin:15px auto;
+}
+
+.pointer{
+  position:absolute;
+  z-index:2;
+  top:-2px;
+  left:50%;
+  transform:translateX(-50%);
+  border-left:18px solid transparent;
+  border-right:18px solid transparent;
+  border-top:34px solid var(--gold);
+}
+
+canvas{
+  display:block;
+  width:100%;
+  height:auto;
+}
+
+.canvas-shell{
+  max-width:340px;
+  margin:12px auto;
+  border:3px solid var(--gold);
+  border-radius:14px;
+  overflow:hidden;
+  background:#07131a;
+}
+
+.controls-grid{
+  display:grid;
+  grid-template-columns:repeat(3,68px);
+  justify-content:center;
+  gap:8px;
+}
+
+.ctrl{
+  height:56px;
+  border:0;
+  border-radius:12px;
+  background:var(--gold);
+  font-size:22px;
+  font-weight:900;
+  touch-action:none;
+}
+
+.up{grid-column:2}
+.left{grid-column:1;grid-row:2}
+.down{grid-column:2;grid-row:2}
+.right{grid-column:3;grid-row:2}
+
+.quiz-options{
+  display:grid;
+  gap:8px;
+}
+
+.option{
+  padding:13px;
+  border:1px solid #ffffff22;
+  border-radius:12px;
+  background:#ffffff0d;
+  color:#fff;
+  text-align:left;
+  font-weight:800;
+}
+
+.option.correct{background:#18834f}
+.option.wrong{background:#a93044}
+
+.gallery{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-top:12px;
+}
+
+.gallery img{
+  width:100%;
+  aspect-ratio:1;
+  object-fit:cover;
+  border-radius:12px;
+}
+
+.hint{
+  font-size:12px;
+  color:var(--muted);
+}
+
+.topbar{
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+
+footer{
+  text-align:center;
+  color:#71809a;
+  font-size:12px;
+  margin-top:30px;
+}
+
+@media(max-width:360px){
+  .menu{grid-template-columns:1fr}
+  .wide{grid-column:span 1}
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header class="hero">
+  <div class="logo">🎉</div>
+  <h1>FESTAPPEN</h1>
+  <p>Spill • konkurranser • bilder • moro</p>
+  <div id="partyBadge" class="party-badge">Ingen fest satt opp</div>
+</header>
+
+<div class="section-label">FESTEN</div>
+
+<div class="menu">
+
+  <div class="card wide blue" onclick="openSection('setup')">
+    <div class="icon">⚙️</div>
+    <b>FESTOPPSETT</b>
+    <small>Festnavn og deltakere</small>
+  </div>
+
+  <div class="card wide red" onclick="openSection('wheel')">
+    <div class="icon">🎡</div>
+    <b>FESTHJULET</b>
+    <small>Hvem blir valgt?</small>
+  </div>
+
+  <div class="card wide orange" onclick="openSection('ten')">
+    <div class="icon">⏱️</div>
+    <b>10 SEKUNDER</b>
+    <small>Tenk fort!</small>
+  </div>
+
+  <div class="card green" onclick="openSection('snake')">
+    <div class="icon">🐍</div>
+    <b>ORMEN</b>
+    <small>Personlig rekord</small>
+  </div>
+
+  <div class="card purple" onclick="openSection('kong')">
+    <div class="icon">🦍</div>
+    <b>KONG</b>
+    <small>Kom deg til toppen</small>
+  </div>
+
+  <div class="card" onclick="openSection('quiz')">
+    <div class="icon">🧠</div>
+    <b>FESTQUIZ</b>
+    <small>Fire alternativer</small>
+  </div>
+
+  <div class="card" onclick="openSection('scores')">
+    <div class="icon">🏆</div>
+    <b>POENGTAVLE</b>
+    <small>Hvem leder?</small>
+  </div>
+
+  <div class="card" onclick="openSection('dice')">
+    <div class="icon">🎲</div>
+    <b>FESTTERNING</b>
+    <small>Kast og utfør</small>
+  </div>
+
+  <div class="card" onclick="openSection('photos')">
+    <div class="icon">📸</div>
+    <b>FESTBILDER</b>
+    <small>Lokalt album</small>
+  </div>
+
+</div>
+
+<section id="setup" class="box">
+  <h2>⚙️ Festoppsett</h2>
+  <p>Oppsettet lagres på denne enheten.</p>
+
+  <label>FESTNAVN</label>
+  <input id="partyName" placeholder="For eksempel Sommerfest">
+
+  <label>DELTAKERE, ETT NAVN PER LINJE</label>
+  <textarea id="peopleInput" placeholder="Anne&#10;Henning&#10;Ronny"></textarea>
+
+  <button class="btn" onclick="saveSetup()">💾 LAGRE FEST</button>
+  <button class="btn danger" onclick="resetParty()">🔄 NULLSTILL FEST</button>
+
+  <div id="setupMessage" class="message"></div>
+</section>
+
+<section id="wheel" class="box">
+  <h2>🎡 Festhjulet</h2>
+  <p>Hjulet velger en deltaker og en tilfeldig utfordring.</p>
+
+  <div class="wheel-wrap">
+    <div class="pointer"></div>
+    <canvas id="wheelCanvas" width="700" height="700"></canvas>
+  </div>
+
+  <button id="spinBtn" class="btn" onclick="spinWheel()">🎡 SPINN HJULET</button>
+  <div id="wheelResult" class="message">Klar?</div>
+</section>
+
+<section id="ten" class="box">
+
+  <h2>⏱️ 10 Sekunder</h2>
+
+  <button class="btn" onclick="newTen()">🎲 NY UTFORDRING</button>
+
+  <div class="game-panel">
+
+    <div id="tenPerson" class="pill">Hvem blir valgt?</div>
+
+    <h3 id="tenQuestion">Trykk «Ny utfordring»</h3>
+
+    <div id="tenTimer" class="big">10</div>
+
+    <button id="tenStart" class="btn" onclick="startTen()" disabled>
+      ▶ START
+    </button>
+
+    <div id="tenJudge" class="two" style="display:none">
+
+      <button class="btn" onclick="judgeTen(true)">
+        ✅ GODKJENT +1
+      </button>
+
+      <button class="btn danger" onclick="judgeTen(false)">
+        ❌ IKKE GODKJENT
+      </button>
+
+    </div>
+
+    <div id="tenMessage" class="message"></div>
+
+  </div>
+
+</section>
+
+<section id="snake" class="box">
+
+  <h2>🐍 Ormen</h2>
+
+  <label>SPILLER</label>
+  <select id="snakePerson" onchange="showSnakeBest()"></select>
+
+  <div class="game-panel">
+
+    <div class="topbar">
+      <span>Poeng: <b id="snakeScore">0</b></span>
+      <span class="grow"></span>
+      <span>Rekord: <b id="snakeBest">0</b></span>
+    </div>
+
+    <div class="canvas-shell">
+      <canvas id="snakeCanvas" width="320" height="320"></canvas>
+    </div>
+
+    <button class="btn" onclick="startSnake()">🐍 START ORMEN</button>
+
+    <div class="controls-grid">
+      <button class="ctrl up" onclick="snakeTurn(0,-1)">⬆️</button>
+      <button class="ctrl left" onclick="snakeTurn(-1,0)">⬅️</button>
+      <button class="ctrl down" onclick="snakeTurn(0,1)">⬇️</button>
+      <button class="ctrl right" onclick="snakeTurn(1,0)">➡️</button>
+    </div>
+
+    <div id="snakeMessage" class="message"></div>
+
+  </div>
+</section>
+
+<section id="kong" class="box">
+
+  <h2>🦍 Kong</h2>
+
+  <p>Kom deg til ⭐ på toppen. Hver topp gir +100 og en ny runde.</p>
+
+  <label>SPILLER</label>
+  <select id="kongPerson" onchange="showKongBest()"></select>
+
+  <div class="game-panel">
+
+    <div class="topbar">
+      <span>Poeng: <b id="kongScore">0</b></span>
+      <span class="grow"></span>
+      <span>Rekord: <b id="kongBest">0</b></span>
+    </div>
+
+    <div class="canvas-shell">
+      <canvas id="kongCanvas" width="320" height="360"></canvas>
+    </div>
+
+    <button class="btn" onclick="startKong()">🦍 START KONG</button>
+
+    <div class="controls-grid">
+      <button class="ctrl left" id="kongLeft">⬅️</button>
+      <button class="ctrl down" onclick="kongJump()">⬆️</button>
+      <button class="ctrl right" id="kongRight">➡️</button>
+    </div>
+
+    <div id="kongMessage" class="message"></div>
+
+  </div>
+
+</section>
+
+<section id="quiz" class="box">
+
+  <h2>🧠 Festquiz</h2>
+
+  <button class="btn" onclick="startQuiz()">🧠 START QUIZ</button>
+
+  <div class="game-panel">
+
+    <div id="quizProgress" class="hint"></div>
+
+    <div id="quizPerson" class="pill">Velg start</div>
+
+    <h3 id="quizQuestion">Klar for quiz?</h3>
+
+    <div id="quizOptions" class="quiz-options"></div>
+
+    <div id="quizMessage" class="message"></div>
+
+    <button id="quizNext" class="btn" style="display:none" onclick="nextQuiz()">
+      NESTE ➡️
+    </button>
+
+  </div>
+
+</section>
+
+<section id="scores" class="box">
+
+  <h2>🏆 Felles poengtavle</h2>
+
+  <div id="scoreList"></div>
+
+  <button class="btn danger" onclick="resetScores()">
+    NULLSTILL POENG
+  </button>
+
+</section>
+
+<section id="dice" class="box">
+
+  <h2>🎲 Festterning</h2>
+
+  <div class="game-panel">
+
+    <div id="diceFace" class="big">🎲</div>
+
+    <button class="btn" onclick="rollDice()">
+      🎲 KAST TERNINGEN
+    </button>
+
+    <div id="diceResult" class="message"></div>
+
+  </div>
+
+</section>
+
+<section id="photos" class="box">
+
+  <h2>📸 Festbilder</h2>
+
+  <p>Et enkelt lokalt album på denne enheten.</p>
+
+  <input id="photoInput" type="file" accept="image/*" multiple>
+
+  <div class="hint">
+    Bildene deles ikke mellom telefoner i denne lokale versjonen.
+  </div>
+
+  <div id="gallery" class="gallery"></div>
+
+  <button class="btn danger" onclick="clearPhotos()">
+    SLETT LOKALT ALBUM
+  </button>
+
+</section>
+
+<footer>🎉 Festappen</footer>
+
+</div>
+
+<script>
+"use strict";
+
+const $ = id =>
+  document.getElementById(id);
+
+const DEFAULT_PEOPLE = [
+  "Deltaker 1",
+  "Deltaker 2"
+];
+
+let party = {
+  name: "",
+  people: [],
+  scores: {}
+};
+
+
+/* ======================
+   FESTOPPSETT
+====================== */
+
+function loadParty() {
+
+  try {
+
+    const saved =
+      JSON.parse(
+        localStorage.getItem(
+          "festapp-party"
+        )
+      );
+
+    if (
+      saved &&
+      Array.isArray(saved.people)
+    ) {
+
+      party =
+        saved;
+
+    }
+
+  } catch (error) {
+
+    console.error(error);
+
+  }
+
+  if (
+    !party.people.length
+  ) {
+
+    party.people =
+      [...DEFAULT_PEOPLE];
+
+  }
+
+  party.people.forEach(
+    function (name) {
+
+      if (
+        typeof party.scores[name] !==
+        "number"
+      ) {
+
+        party.scores[name] =
+          0;
+
+      }
+
+    }
+  );
+
+  refreshAll();
+
+}
+
+
+function saveParty() {
+
+  localStorage.setItem(
+    "festapp-party",
+    JSON.stringify(party)
+  );
+
+}
+
+
+function refreshAll() {
+
+  $("partyBadge").textContent =
+    party.name ||
+    "Ny fest";
+
+  $("partyName").value =
+    party.name;
+
+  $("peopleInput").value =
+    party.people.join("\n");
+
+  fillPeople(
+    "snakePerson"
+  );
+
+  fillPeople(
+    "kongPerson"
+  );
+
+  renderScores();
+
+  drawWheel();
+
+  showSnakeBest();
+
+  showKongBest();
+
+}
+
+
+function saveSetup() {
+
+  const name =
+    $("partyName")
+      .value
+      .trim();
+
+  const people =
+    $("peopleInput")
+      .value
+      .split(/\n|,/)
+      .map(
+        item =>
+          item.trim()
+      )
+      .filter(Boolean);
+
+  if (
+    people.length <
+    2
+  ) {
+
+    $("setupMessage").textContent =
+      "Legg inn minst to deltakere.";
+
+    return;
+
+  }
+
+  const oldScores =
+    party.scores ||
+    {};
+
+  party = {
+
+    name:
+      name ||
+      "Fest",
+
+    people:
+      [...new Set(people)],
+
+    scores:
+      {}
+
+  };
+
+  party.people.forEach(
+    function (person) {
+
+      party.scores[person] =
+        Number(
+          oldScores[person] ||
+          0
+        );
+
+    }
+  );
+
+  saveParty();
+
+  refreshAll();
+
+  $("setupMessage").textContent =
+    "✅ Festen er lagret.";
+
+}
+
+
+function resetParty() {
+
+  if (
+    !confirm(
+      "Er du sikker? Festnavn og poeng nullstilles på denne enheten."
+    )
+  ) {
+
+    return;
+
+  }
+
+  localStorage.removeItem(
+    "festapp-party"
+  );
+
+  party = {
+
+    name:
+      "",
+
+    people:
+      [...DEFAULT_PEOPLE],
+
+    scores:
+      {}
+
+  };
+
+  refreshAll();
+
+}
+
+
+function fillPeople(id) {
+
+  const select =
+    $(id);
+
+  select.innerHTML =
+    '<option value="">Velg navn</option>';
+
+  party.people.forEach(
+    function (person) {
+
+      const option =
+        document.createElement(
+          "option"
+        );
+
+      option.value =
+        person;
+
+      option.textContent =
+        person;
+
+      select.appendChild(
+        option
+      );
+
+    }
+  );
+
+}
+
+
+/* ======================
+   MENY
+====================== */
+
+function openSection(id) {
+
+  const selected =
+    $(id);
+
+  const wasOpen =
+    selected.classList.contains(
+      "active"
+    );
+
+  document
+    .querySelectorAll(
+      ".box"
+    )
+    .forEach(
+      function (box) {
+
+        box.classList.remove(
+          "active"
+        );
+
+      }
+    );
+
+  if (
+    !wasOpen
+  ) {
+
+    selected.classList.add(
+      "active"
+    );
+
+    setTimeout(
+      function () {
+
+        selected.scrollIntoView({
+
+          behavior:
+            "smooth",
+
+          block:
+            "start"
+
+        });
+
+      },
+      80
+    );
+
+  }
+
+}
+
+
+/* ======================
+   POENG
+====================== */
+
+function addScore(
+  name,
+  amount
+) {
+
+  if (!name) {
+    return;
+  }
+
+  party.scores[name] =
+    Math.max(
+
+      0,
+
+      Number(
+        party.scores[name] ||
+        0
+      ) +
+      amount
+
+    );
+
+  saveParty();
+
+  renderScores();
+
+}
+
+
+function renderScores() {
+
+  const list =
+    $("scoreList");
+
+  list.innerHTML =
+    "";
+
+  const sorted =
+    [...party.people]
+      .sort(
+        function (a, b) {
+
+          return (
+            (party.scores[b] || 0) -
+            (party.scores[a] || 0)
+          );
+
+        }
+      );
+
+  sorted.forEach(
+    function (
+      name,
+      index
+    ) {
+
+      const row =
+        document.createElement(
+          "div"
+        );
+
+      row.className =
+        "row";
+
+      const rank =
+        document.createElement(
+          "span"
+        );
+
+      rank.textContent =
+        index === 0
+          ? "🥇"
+          : index === 1
+            ? "🥈"
+            : index === 2
+              ? "🥉"
+              : (index + 1) + ".";
+
+      const person =
+        document.createElement(
+          "b"
+        );
+
+      person.className =
+        "grow";
+
+      person.textContent =
+        name;
+
+      const controls =
+        document.createElement(
+          "div"
+        );
+
+      controls.className =
+        "score-controls";
+
+      const minus =
+        document.createElement(
+          "button"
+        );
+
+      minus.className =
+        "mini minus";
+
+      minus.textContent =
+        "−";
+
+      minus.onclick =
+        function () {
+
+          addScore(
+            name,
+            -1
+          );
+
+        };
+
+      const score =
+        document.createElement(
+          "span"
+        );
+
+      score.className =
+        "pill";
+
+      score.textContent =
+        party.scores[name] ||
+        0;
+
+      const plus =
+        document.createElement(
+          "button"
+        );
+
+      plus.className =
+        "mini plus";
+
+      plus.textContent =
+        "+";
+
+      plus.onclick =
+        function () {
+
+          addScore(
+            name,
+            1
+          );
+
+        };
+
+      controls.appendChild(
+        minus
+      );
+
+      controls.appendChild(
+        score
+      );
+
+      controls.appendChild(
+        plus
+      );
+
+      row.appendChild(
+        rank
+      );
+
+      row.appendChild(
+        person
+      );
+
+      row.appendChild(
+        controls
+      );
+
+      list.appendChild(
+        row
+      );
+
+    }
+  );
+
+}
+
+
+function resetScores() {
+
+  if (
+    !confirm(
+      "Nullstille alle poeng?"
+    )
+  ) {
+
+    return;
+
+  }
+
+  party.people.forEach(
+    function (person) {
+
+      party.scores[person] =
+        0;
+
+    }
+  );
+
+  saveParty();
+
+  renderScores();
+
+}
+
+
+/* ======================
+   FESTHJULET
+====================== */
+
+const wheelChallenges = [
+
+  "Velg neste sang 🎵",
+
+  "Hold en 30 sekunders tale 🎤",
+
+  "Fortell en vits 😂",
+
+  "Start en skål 🥂",
+
+  "Velg noen som må ta en slurk 🍻",
+
+  "Fortell om en pinlig opplevelse 😅",
+
+  "Vis ditt beste dansetrinn 💃",
+
+  "Fortell noe de andre ikke vet om deg",
+
+  "Syng refrenget fra en kjent sang",
+
+  "Gi et kompliment til en valgfri person",
+
+  "Fortell om din verste ferieopplevelse",
+
+  "Velg hvem som spinner neste gang"
+
+];
+
+let wheelAngle =
+  0;
+
+let wheelBusy =
+  false;
+
+
+function drawWheel() {
+
+  const canvas =
+    $("wheelCanvas");
+
+  const context =
+    canvas.getContext(
+      "2d"
+    );
+
+  const names =
+    party.people.length
+      ? party.people
+      : DEFAULT_PEOPLE;
+
+  const radius =
+    325;
+
+  const section =
+    Math.PI * 2 /
+    names.length;
+
+  context.clearRect(
+    0,
+    0,
+    700,
+    700
+  );
+
+  context.save();
+
+  context.translate(
+    350,
+    350
+  );
+
+  context.rotate(
+    wheelAngle
+  );
+
+  names.forEach(
+    function (
+      name,
+      index
+    ) {
+
+      const start =
+        -Math.PI / 2 +
+        index * section;
+
+      context.beginPath();
+
+      context.moveTo(
+        0,
+        0
+      );
+
+      context.arc(
+        0,
+        0,
+        radius,
+        start,
+        start + section
+      );
+
+      context.closePath();
+
+      const colors = [
+        "#b9364d",
+        "#278566",
+        "#d48625",
+        "#426eb2",
+        "#8055ba",
+        "#288993"
+      ];
+
+      context.fillStyle =
+        colors[
+          index %
+          colors.length
+        ];
+
+      context.fill();
+
+      context.strokeStyle =
+        "#fff";
+
+      context.lineWidth =
+        3;
+
+      context.stroke();
+
+      context.save();
+
+      context.rotate(
+        start +
+        section / 2
+      );
+
+      context.translate(
+        205,
+        0
+      );
+
+      context.rotate(
+        Math.PI / 2
+      );
+
+      context.fillStyle =
+        "#fff";
+
+      context.font =
+        "bold 25px Segoe UI";
+
+      context.textAlign =
+        "center";
+
+      context.fillText(
+        name.slice(
+          0,
+          14
+        ),
+        0,
+        0
+      );
+
+      context.restore();
+
+    }
+  );
+
+  context.beginPath();
+
+  context.arc(
+    0,
+    0,
+    48,
+    0,
+    Math.PI * 2
+  );
+
+  context.fillStyle =
+    "#ffcf5a";
+
+  context.fill();
+
+  context.font =
+    "38px serif";
+
+  context.textAlign =
+    "center";
+
+  context.textBaseline =
+    "middle";
+
+  context.fillText(
+    "🎉",
+    0,
+    2
+  );
+
+  context.restore();
+
+}
+
+
+function spinWheel() {
+
+  if (
+    wheelBusy ||
+    !party.people.length
+  ) {
+
+    return;
+
+  }
+
+  wheelBusy =
+    true;
+
+  $("spinBtn").disabled =
+    true;
+
+  const winner =
+    Math.floor(
+      Math.random() *
+      party.people.length
+    );
+
+  const section =
+    Math.PI * 2 /
+    party.people.length;
+
+  const start =
+    wheelAngle;
+
+  const current =
+    (
+      (
+        start %
+        (Math.PI * 2)
+      ) +
+      Math.PI * 2
+    ) %
+    (Math.PI * 2);
+
+  const target =
+    (
+      -(winner + 0.5) *
+      section +
+      Math.PI * 2
+    ) %
+    (Math.PI * 2);
+
+  const difference =
+    (
+      target -
+      current +
+      Math.PI * 2
+    ) %
+    (Math.PI * 2);
+
+  const finish =
+    start +
+    6 *
+    Math.PI *
+    2 +
+    difference;
+
+  const startTime =
+    performance.now();
+
+  function animate(time) {
+
+    const progress =
+      Math.min(
+        (
+          time -
+          startTime
+        ) /
+        3800,
+        1
+      );
+
+    const eased =
+      1 -
+      Math.pow(
+        1 - progress,
+        4
+      );
+
+    wheelAngle =
+      start +
+      (
+        finish -
+        start
+      ) *
+      eased;
+
+    drawWheel();
+
+    if (
+      progress <
+      1
+    ) {
+
+      requestAnimationFrame(
+        animate
+      );
+
+    } else {
+
+      wheelAngle =
+        target;
+
+      drawWheel();
+
+      const challenge =
+        wheelChallenges[
+          Math.floor(
+            Math.random() *
+            wheelChallenges.length
+          )
+        ];
+
+      $("wheelResult").textContent =
+        "🎉 " +
+        party.people[winner] +
+        ": " +
+        challenge;
+
+      $("spinBtn").disabled =
+        false;
+
+      wheelBusy =
+        false;
+
+    }
+
+  }
+
+  requestAnimationFrame(
+    animate
+  );
+
+}
+
+
+/* ======================
+   10 SEKUNDER
+====================== */
+
+const tenQuestions = [
+  "Nevn 3 norske artister",
+  "Nevn 3 rockeband",
+  "Nevn 3 kvinnelige artister",
+  "Nevn 3 låter av ABBA",
+  "Nevn 3 låter av Queen",
+  "Nevn 3 artister som er populære i dag",
+  "Nevn 3 filmer du har sett flere ganger",
+  "Nevn 3 kjente skuespillere",
+  "Nevn 3 TV-serier",
+  "Nevn 3 strømmetjenester",
+  "Nevn 3 engelske fotballag",
+  "Nevn 3 Formel 1-førere",
+  "Nevn 3 norske idrettsutøvere",
+  "Nevn 3 vintersporter",
+  "Nevn 3 ølmerker",
+  "Nevn 3 drinker",
+  "Nevn 3 typer brennevin",
+  "Nevn 3 ting som gjør en fest bra",
+  "Nevn 3 ting man angrer på dagen derpå",
+  "Nevn 3 ting du alltid bør ha på hytta",
+  "Nevn 3 ting du tar med på ferie",
+  "Nevn 3 ting du kan kjøpe på bensinstasjon",
+  "Nevn 3 ting som var bedre før",
+  "Nevn 3 ting som er bedre nå",
+  "Nevn 3 apper du bruker ofte",
+  "Nevn 3 gamle videospill",
+  "Nevn 3 bilmerker",
+  "Nevn 3 steder du vil reise",
+  "Nevn 3 ting som har blitt dyrt",
+  "Nevn 3 pizzafyll",
+  "Nevn 3 land i Europa",
+  "Nevn 3 dyr som svømmer",
+  "Nevn 3 ting på et kjøkken",
+  "Nevn 3 ting i en bar",
+  "Nevn 3 norske byer",
+  "Nevn 3 podkaster",
+  "Nevn 3 sosiale medier",
+  "Nevn 3 matretter med ost",
+  "Nevn 3 ting du gjør søndag",
+  "Nevn 3 ting på en strand",
+  "Nevn 3 ballspill",
+  "Nevn 3 ting i et kjøleskap",
+  "Nevn 3 iskremsmaker",
+  "Nevn 3 superhelter",
+  "Nevn 3 ting i en koffert",
+  "Nevn 3 brettspill",
+  "Nevn 3 frukter",
+  "Nevn 3 desserter",
+  "Nevn 3 yrker",
+  "Nevn 3 ting som lager lyd",
+  "Nevn 3 ting du kan miste",
+  "Nevn 3 ting som er runde",
+  "Nevn 3 ting du gjør før jobb",
+  "Nevn 3 ting på badet",
+  "Nevn 3 ting som lukter godt",
+  "Nevn 3 ting som er kalde",
+  "Nevn 3 typer kaffe",
+  "Nevn 3 ting på hotell",
+  "Nevn 3 land med varmt klima",
+  "Nevn 3 grunner til å feire"
+];
+
+let tenPerson =
+  "";
+
+let tenRunning =
+  false;
+
+
+function newTen() {
+
+  if (
+    !party.people.length
+  ) {
+
+    return;
+
+  }
+
+  tenPerson =
+    party.people[
+      Math.floor(
+        Math.random() *
+        party.people.length
+      )
+    ];
+
+  $("tenPerson").textContent =
+    tenPerson;
+
+  $("tenQuestion").textContent =
+    tenQuestions[
+      Math.floor(
+        Math.random() *
+        tenQuestions.length
+      )
+    ];
+
+  $("tenTimer").textContent =
+    "10";
+
+  $("tenStart").disabled =
+    false;
+
+  $("tenJudge").style.display =
+    "none";
+
+  $("tenMessage").textContent =
+    "";
+
+}
+
+
+function startTen() {
+
+  if (
+    !tenPerson ||
+    tenRunning
+  ) {
+
+    return;
+
+  }
+
+  tenRunning =
+    true;
+
+  $("tenStart").disabled =
+    true;
+
+  let seconds =
+    10;
+
+  $("tenTimer").textContent =
+    seconds;
+
+  const timer =
+    setInterval(
+      function () {
+
+        seconds--;
+
+        $("tenTimer").textContent =
+          seconds > 0
+            ? seconds
+            : "💥";
+
+        if (
+          seconds <=
+          0
+        ) {
+
+          clearInterval(
+            timer
+          );
+
+          tenRunning =
+            false;
+
+          $("tenJudge").style.display =
+            "grid";
+
+        }
+
+      },
+      1000
+    );
+
+}
+
+
+function judgeTen(ok) {
+
+  if (ok) {
+
+    addScore(
+      tenPerson,
+      1
+    );
+
+  }
+
+  $("tenMessage").textContent =
+    ok
+      ? "✅ " +
+        tenPerson +
+        " fikk 1 poeng!"
+      : "❌ Ingen poeng";
+
+  $("tenJudge").style.display =
+    "none";
+
+}
+
+
+/* ======================
+   ORMEN
+====================== */
+
+let snake =
+  [];
+
+let food = {
+  x:5,
+  y:5
+};
+
+let dir = {
+  x:1,
+  y:0
+};
+
+let nextDir = {
+  x:1,
+  y:0
+};
+
+let snakeTimer =
+  null;
+
+let snakeRunning =
+  false;
+
+let snakePoints =
+  0;
+
+const CELLS =
+  16;
+
+const SIZE =
+  20;
+
+
+function snakeKey() {
+
+  return (
+    "festapp-snake-" +
+    (
+      $("snakePerson").value ||
+      "ukjent"
+    )
+  );
+
+}
+
+
+function showSnakeBest() {
+
+  $("snakeBest").textContent =
+    localStorage.getItem(
+      snakeKey()
+    ) ||
+    0;
+
+}
+
+
+function startSnake() {
+
+  if (
+    !$("snakePerson").value
+  ) {
+
+    $("snakeMessage").textContent =
+      "Velg spiller først.";
+
+    return;
+
+  }
+
+  clearInterval(
+    snakeTimer
+  );
+
+  snake = [
+    {x:7,y:8},
+    {x:6,y:8},
+    {x:5,y:8}
+  ];
+
+  dir = {
+    x:1,
+    y:0
+  };
+
+  nextDir = {
+    x:1,
+    y:0
+  };
+
+  snakePoints =
+    0;
+
+  food =
+    newFood();
+
+  snakeRunning =
+    true;
+
+  $("snakeScore").textContent =
+    0;
+
+  $("snakeMessage").textContent =
+    "";
+
+  drawSnake();
+
+  snakeTimer =
+    setInterval(
+      moveSnake,
+      135
+    );
+
+}
+
+
+function newFood() {
+
+  let newItem;
+
+  do {
+
+    newItem = {
+
+      x:
+        Math.floor(
+          Math.random() *
+          CELLS
+        ),
+
+      y:
+        Math.floor(
+          Math.random() *
+          CELLS
+        )
+
+    };
+
+  } while (
+
+    snake.some(
+      function (piece) {
+
+        return (
+          piece.x === newItem.x &&
+          piece.y === newItem.y
+        );
+
+      }
+    )
+
+  );
+
+  return newItem;
+
+}
+
+
+function snakeTurn(
+  x,
+  y
+) {
+
+  if (
+    !snakeRunning ||
+    (
+      x === -dir.x &&
+      y === -dir.y
+    )
+  ) {
+
+    return;
+
+  }
+
+  nextDir = {
+    x:x,
+    y:y
+  };
+
+}
+
+
+function moveSnake() {
+
+  dir =
+    nextDir;
+
+  const head = {
+
+    x:
+      snake[0].x +
+      dir.x,
+
+    y:
+      snake[0].y +
+      dir.y
+
+  };
+
+  const collision =
+    head.x < 0 ||
+    head.x >= CELLS ||
+    head.y < 0 ||
+    head.y >= CELLS ||
+    snake.some(
+      function (piece) {
+
+        return (
+          piece.x === head.x &&
+          piece.y === head.y
+        );
+
+      }
+    );
+
+  if (
+    collision
+  ) {
+
+    endSnake();
+
+    return;
+
+  }
+
+  snake.unshift(
+    head
+  );
+
+  if (
+    head.x === food.x &&
+    head.y === food.y
+  ) {
+
+    snakePoints++;
+
+    $("snakeScore").textContent =
+      snakePoints;
+
+    food =
+      newFood();
+
+  } else {
+
+    snake.pop();
+
+  }
+
+  drawSnake();
+
+}
+
+
+function drawSnake() {
+
+  const canvas =
+    $("snakeCanvas");
+
+  const context =
+    canvas.getContext(
+      "2d"
+    );
+
+  context.fillStyle =
+    "#07131a";
+
+  context.fillRect(
+    0,
+    0,
+    320,
+    320
+  );
+
+  const foods = [
+    "🍺",
+    "🍕",
+    "🥂",
+    "⭐",
+    "🍔"
+  ];
+
+  context.font =
+    "17px Segoe UI Emoji";
+
+  context.textAlign =
+    "center";
+
+  context.textBaseline =
+    "middle";
+
+  context.fillText(
+    foods[
+      snakePoints %
+      foods.length
+    ],
+    food.x * SIZE + 10,
+    food.y * SIZE + 10
+  );
+
+  snake.forEach(
+    function (
+      piece,
+      index
+    ) {
+
+      context.fillStyle =
+        index
+          ? "#25a66c"
+          : "#ffcf5a";
+
+      context.fillRect(
+        piece.x * SIZE + 2,
+        piece.y * SIZE + 2,
+        16,
+        16
+      );
+
+    }
+  );
+
+}
+
+
+function endSnake() {
+
+  clearInterval(
+    snakeTimer
+  );
+
+  snakeRunning =
+    false;
+
+  const oldBest =
+    Number(
+      localStorage.getItem(
+        snakeKey()
+      ) ||
+      0
+    );
+
+  if (
+    snakePoints >
+    oldBest
+  ) {
+
+    localStorage.setItem(
+      snakeKey(),
+      snakePoints
+    );
+
+  }
+
+  showSnakeBest();
+
+  $("snakeMessage").textContent =
+    "💥 Game over: " +
+    snakePoints +
+    " poeng";
+
+}
+
+
+document.addEventListener(
+  "keydown",
+  function (event) {
+
+    if (
+      event.key ===
+      "ArrowUp"
+    ) {
+
+      snakeTurn(
+        0,
+        -1
+      );
+
+    }
+
+    if (
+      event.key ===
+      "ArrowDown"
+    ) {
+
+      snakeTurn(
+        0,
+        1
+      );
+
+    }
+
+    if (
+      event.key ===
+      "ArrowLeft"
+    ) {
+
+      snakeTurn(
+        -1,
+        0
+      );
+
+    }
+
+    if (
+      event.key ===
+      "ArrowRight"
+    ) {
+
+      snakeTurn(
+        1,
+        0
+      );
+
+    }
+
+  }
+);
+
+
+/* ======================
+   KONG
+====================== */
+
+let kp = {
+  x:25,
+  y:305,
+  w:22,
+  h:28,
+  vx:0,
+  vy:0,
+  on:false
+};
+
+let gifts =
+  [];
+
+let kongRunning =
+  false;
+
+let kongFrame =
+  null;
+
+let kongLast =
+  0;
+
+let kongSpawn =
+  0;
+
+let kongScore =
+  0;
+
+let kongLevel =
+  0;
+
+let kLeft =
+  false;
+
+let kRight =
+  false;
+
+const plats = [
+  {x:10,y:336,w:300},
+  {x:45,y:270,w:265},
+  {x:10,y:204,w:265},
+  {x:45,y:138,w:265},
+  {x:10,y:72,w:300}
+];
+
+
+function kongKey() {
+
+  return (
+    "festapp-kong-" +
+    (
+      $("kongPerson").value ||
+      "ukjent"
+    )
+  );
+
+}
+
+
+function showKongBest() {
+
+  $("kongBest").textContent =
+    localStorage.getItem(
+      kongKey()
+    ) ||
+    0;
+
+}
+
+
+function startKong() {
+
+  if (
+    !$("kongPerson").value
+  ) {
+
+    $("kongMessage").textContent =
+      "Velg spiller først.";
+
+    return;
+
+  }
+
+  if (
+    kongFrame
+  ) {
+
+    cancelAnimationFrame(
+      kongFrame
+    );
+
+  }
+
+  kp = {
+    x:25,
+    y:305,
+    w:22,
+    h:28,
+    vx:0,
+    vy:0,
+    on:false
+  };
+
+  gifts =
+    [];
+
+  kongRunning =
+    true;
+
+  kongSpawn =
+    0;
+
+  kongScore =
+    0;
+
+  kongLevel =
+    0;
+
+  kongLast =
+    performance.now();
+
+  $("kongScore").textContent =
+    0;
+
+  $("kongMessage").textContent =
+    "Kom deg til toppen!";
+
+  kongFrame =
+    requestAnimationFrame(
+      kongLoop
+    );
+
+}
+
+
+function kongJump() {
+
+  if (
+    kongRunning &&
+    kp.on
+  ) {
+
+    kp.vy =
+      -325;
+
+    kp.on =
+      false;
+
+  }
+
+}
+
+
+function kongLoop(time) {
+
+  if (
+    !kongRunning
+  ) {
+
+    return;
+
+  }
+
+  const delta =
+    Math.min(
+      (
+        time -
+        kongLast
+      ) /
+      1000,
+      0.035
+    );
+
+  kongLast =
+    time;
+
+  updateKong(
+    delta
+  );
+
+  drawKong();
+
+  if (
+    kongRunning
+  ) {
+
+    kongFrame =
+      requestAnimationFrame(
+        kongLoop
+      );
+
+  }
+
+}
+
+
+function updateKong(delta) {
+
+  kp.vx =
+    (
+      kLeft
+        ? -135
+        : 0
+    ) +
+    (
+      kRight
+        ? 135
+        : 0
+    );
+
+  kp.x =
+    Math.max(
+      0,
+      Math.min(
+        320 - kp.w,
+        kp.x +
+        kp.vx *
+        delta
+      )
+    );
+
+  const oldBottom =
+    kp.y +
+    kp.h;
+
+  kp.vy +=
+    760 *
+    delta;
+
+  kp.y +=
+    kp.vy *
+    delta;
+
+  kp.on =
+    false;
+
+  plats.forEach(
+    function (
+      platform,
+      index
+    ) {
+
+      const newBottom =
+        kp.y +
+        kp.h;
+
+      const overlaps =
+        kp.x + kp.w >
+        platform.x &&
+        kp.x <
+        platform.x +
+        platform.w;
+
+      if (
+        overlaps &&
+        kp.vy >= 0 &&
+        oldBottom <=
+          platform.y + 4 &&
+        newBottom >=
+          platform.y
+      ) {
+
+        kp.y =
+          platform.y -
+          kp.h;
+
+        kp.vy =
+          0;
+
+        kp.on =
+          true;
+
+        kongLevel =
+          Math.max(
+            kongLevel,
+            index
+          );
+
+      }
+
+    }
+  );
+
+  if (
+    kp.y >
+    370
+  ) {
+
+    endKong();
+
+    return;
+
+  }
+
+  kongSpawn +=
+    delta;
+
+  if (
+    kongSpawn >
+    1.25
+  ) {
+
+    kongSpawn =
+      0;
+
+    const level =
+      1 +
+      Math.floor(
+        Math.random() *
+        4
+      );
+
+    const platform =
+      plats[level];
+
+    const right =
+      level % 2 ===
+      1;
+
+    gifts.push({
+
+      x:
+        right
+          ? platform.x +
+            platform.w -
+            20
+          : platform.x +
+            4,
+
+      y:
+        platform.y -
+        20,
+
+      w:
+        18,
+
+      h:
+        18,
+
+      vx:
+        right
+          ? -75
+          : 75
+
+    });
+
+  }
+
+  gifts.forEach(
+    function (gift) {
+
+      gift.x +=
+        gift.vx *
+        delta;
+
+      if (
+        gift.x <
+        5 ||
+        gift.x >
+        297
+      ) {
+
+        gift.vx *=
+          -1;
+
+      }
+
+      if (
+        hit(
+          kp,
+          gift
+        )
+      ) {
+
+        endKong();
+
+      }
+
+    }
+  );
+
+  const heightScore =
+    kongLevel *
+    25;
+
+  if (
+    heightScore >
+    kongScore
+  ) {
+
+    kongScore =
+      heightScore;
+
+    $("kongScore").textContent =
+      kongScore;
+
+  }
+
+  /*
+    Når spilleren når toppen:
+    +100 poeng og automatisk ny runde.
+  */
+
+  if (
+    kp.y <
+    45
+  ) {
+
+    kongScore +=
+      100;
+
+    $("kongScore").textContent =
+      kongScore;
+
+    gifts =
+      [];
+
+    kongSpawn =
+      0;
+
+    kp = {
+      x:25,
+      y:305,
+      w:22,
+      h:28,
+      vx:0,
+      vy:0,
+      on:false
+    };
+
+    kongLevel =
+      0;
+
+    $("kongMessage").textContent =
+      "⭐ TOPPEN! +100 poeng – ny runde!";
+
+  }
+
+}
+
+
+function hit(
+  first,
+  second
+) {
+
+  return (
+    first.x <
+      second.x +
+      second.w &&
+    first.x +
+      first.w >
+      second.x &&
+    first.y <
+      second.y +
+      second.h &&
+    first.y +
+      first.h >
+      second.y
+  );
+
+}
+
+
+function drawKong() {
+
+  const canvas =
+    $("kongCanvas");
+
+  const context =
+    canvas.getContext(
+      "2d"
+    );
+
+  context.fillStyle =
+    "#07131a";
+
+  context.fillRect(
+    0,
+    0,
+    320,
+    360
+  );
+
+  context.font =
+    "24px Segoe UI Emoji";
+
+  context.textAlign =
+    "center";
+
+  context.fillText(
+    "🦍",
+    285,
+    50
+  );
+
+  context.fillText(
+    "⭐",
+    25,
+    48
+  );
+
+  plats.forEach(
+    function (
+      platform,
+      index
+    ) {
+
+      context.fillStyle =
+        index % 2
+          ? "#b83d32"
+          : "#d88428";
+
+      context.fillRect(
+        platform.x,
+        platform.y,
+        platform.w,
+        8
+      );
+
+    }
+  );
+
+  context.font =
+    "20px Segoe UI Emoji";
+
+  gifts.forEach(
+    function (gift) {
+
+      context.fillText(
+        "🎁",
+        gift.x + 9,
+        gift.y + 14
+      );
+
+    }
+  );
+
+  context.font =
+    "25px Segoe UI Emoji";
+
+  context.fillText(
+    "🕺",
+    kp.x + 11,
+    kp.y + 21
+  );
+
+}
+
+
+function endKong() {
+
+  if (
+    !kongRunning
+  ) {
+
+    return;
+
+  }
+
+  kongRunning =
+    false;
+
+  if (
+    kongFrame
+  ) {
+
+    cancelAnimationFrame(
+      kongFrame
+    );
+
+  }
+
+  const oldBest =
+    Number(
+      localStorage.getItem(
+        kongKey()
+      ) ||
+      0
+    );
+
+  if (
+    kongScore >
+    oldBest
+  ) {
+
+    localStorage.setItem(
+      kongKey(),
+      kongScore
+    );
+
+  }
+
+  showKongBest();
+
+  $("kongMessage").textContent =
+    "💥 Game over: " +
+    kongScore +
+    " poeng";
+
+}
+
+
+function hold(
+  button,
+  on,
+  off
+) {
+
+  button.addEventListener(
+    "pointerdown",
+    function (event) {
+
+      event.preventDefault();
+
+      on();
+
+    }
+  );
+
+  [
+    "pointerup",
+    "pointercancel",
+    "pointerleave"
+  ].forEach(
+    function (eventName) {
+
+      button.addEventListener(
+        eventName,
+        off
+      );
+
+    }
+  );
+
+}
+
+hold(
+  $("kongLeft"),
+  function () {
+    kLeft = true;
+  },
+  function () {
+    kLeft = false;
+  }
+);
+
+hold(
+  $("kongRight"),
+  function () {
+    kRight = true;
+  },
+  function () {
+    kRight = false;
+  }
+);
+
+
+/* ======================
+   FESTQUIZ
+====================== */
+
+const quiz = [
+
+  [
+    "Hva er hovedstaden i Australia?",
+    [
+      "Sydney",
+      "Canberra",
+      "Melbourne",
+      "Perth"
+    ],
+    1
+  ],
+
+  [
+    "Hvilket band ga ut Bohemian Rhapsody?",
+    [
+      "ABBA",
+      "Queen",
+      "U2",
+      "Coldplay"
+    ],
+    1
+  ],
+
+  [
+    "Hvor mange spillere er på banen per fotballag?",
+    [
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    2
+  ],
+
+  [
+    "Hva heter verdens største hav?",
+    [
+      "Atlanterhavet",
+      "Stillehavet",
+      "Indiahavet",
+      "Nordishavet"
+    ],
+    1
+  ],
+
+  [
+    "Hvem malte Mona Lisa?",
+    [
+      "Picasso",
+      "Monet",
+      "Leonardo da Vinci",
+      "Munch"
+    ],
+    2
+  ],
+
+  [
+    "Hvilken planet er nærmest solen?",
+    [
+      "Venus",
+      "Mars",
+      "Merkur",
+      "Jorden"
+    ],
+    2
+  ],
+
+  [
+    "Hva er hovedingrediensen i guacamole?",
+    [
+      "Agurk",
+      "Avokado",
+      "Erter",
+      "Squash"
+    ],
+    1
+  ],
+
+  [
+    "Hvilket land forbindes med pizzaens opprinnelse?",
+    [
+      "Frankrike",
+      "Italia",
+      "Spania",
+      "Hellas"
+    ],
+    1
+  ],
+
+  [
+    "Hva står USB for?",
+    [
+      "Universal Serial Bus",
+      "United System Base",
+      "Universal Storage Box",
+      "User Service Board"
+    ],
+    0
+  ],
+
+  [
+    "Hvilket dyr er det raskeste på land?",
+    [
+      "Løve",
+      "Gepard",
+      "Hest",
+      "Leopard"
+    ],
+    1
+  ],
+
+  [
+    "Hva heter Norges lengste elv?",
+    [
+      "Glomma",
+      "Lågen",
+      "Tana",
+      "Drammenselva"
+    ],
+    0
+  ],
+
+  [
+    "Hvor mange minutter er det i to timer?",
+    [
+      "100",
+      "110",
+      "120",
+      "140"
+    ],
+    2
+  ]
+
+];
+
+let qList =
+  [];
+
+let qIndex =
+  0;
+
+let qAnswered =
+  false;
+
+let qPerson =
+  "";
+
+
+function startQuiz() {
+
+  qList =
+    [...quiz]
+      .sort(
+        function () {
+
+          return (
+            Math.random() -
+            0.5
+          );
+
+        }
+      );
+
+  qIndex =
+    0;
+
+  showQuiz();
+
+}
+
+
+function showQuiz() {
+
+  if (
+    qIndex >=
+    qList.length
+  ) {
+
+    $("quizQuestion").textContent =
+      "Quiz ferdig!";
+
+    $("quizOptions").innerHTML =
+      "";
+
+    $("quizNext").style.display =
+      "none";
+
+    return;
+
+  }
+
+  qAnswered =
+    false;
+
+  qPerson =
+    party.people[
+      qIndex %
+      party.people.length
+    ];
+
+  const question =
+    qList[qIndex];
+
+  $("quizProgress").textContent =
+    "Spørsmål " +
+    (qIndex + 1) +
+    " av " +
+    qList.length;
+
+  $("quizPerson").textContent =
+    "Til " +
+    qPerson;
+
+  $("quizQuestion").textContent =
+    question[0];
+
+  $("quizMessage").textContent =
+    "";
+
+  $("quizNext").style.display =
+    "none";
+
+  $("quizOptions").innerHTML =
+    "";
+
+  question[1].forEach(
+    function (
+      answer,
+      index
+    ) {
+
+      const button =
+        document.createElement(
+          "button"
+        );
+
+      button.className =
+        "option";
+
+      button.textContent =
+        String.fromCharCode(
+          65 + index
+        ) +
+        ". " +
+        answer;
+
+      button.onclick =
+        function () {
+
+          answerQuiz(
+            button,
+            index ===
+              question[2],
+            question[1][
+              question[2]
+            ]
+          );
+
+        };
+
+      $("quizOptions")
+        .appendChild(
+          button
+        );
+
+    }
+  );
+
+}
+
+
+function answerQuiz(
+  button,
+  correct,
+  correctAnswer
+) {
+
+  if (
+    qAnswered
+  ) {
+
+    return;
+
+  }
+
+  qAnswered =
+    true;
+
+  document
+    .querySelectorAll(
+      ".option"
+    )
+    .forEach(
+      function (item) {
+
+        item.disabled =
+          true;
+
+        if (
+          item.textContent
+            .endsWith(
+              correctAnswer
+            )
+        ) {
+
+          item.classList.add(
+            "correct"
+          );
+
+        }
+
+      }
+    );
+
+  if (
+    correct
+  ) {
+
+    button.classList.add(
+      "correct"
+    );
+
+    addScore(
+      qPerson,
+      1
+    );
+
+    $("quizMessage").textContent =
+      "✅ Riktig! " +
+      qPerson +
+      " fikk 1 poeng.";
+
+  } else {
+
+    button.classList.add(
+      "wrong"
+    );
+
+    $("quizMessage").textContent =
+      "❌ Riktig svar: " +
+      correctAnswer;
+
+  }
+
+  $("quizNext").style.display =
+    "block";
+
+}
+
+
+function nextQuiz() {
+
+  qIndex++;
+
+  showQuiz();
+
+}
+
+
+/* ======================
+   FESTTERNING
+====================== */
+
+const diceRules = {
+
+  1:
+    "Ta en slurk",
+
+  2:
+    "Velg noen som tar en slurk",
+
+  3:
+    "Alle peker på en person",
+
+  4:
+    "Velg neste sang",
+
+  5:
+    "Fortell en historie",
+
+  6:
+    "Kast igjen"
+
+};
+
+const faces = {
+
+  1:"⚀",
+  2:"⚁",
+  3:"⚂",
+  4:"⚃",
+  5:"⚄",
+  6:"⚅"
+
+};
+
+
+function rollDice() {
+
+  let count =
+    0;
+
+  const timer =
+    setInterval(
+      function () {
+
+        $("diceFace").textContent =
+          faces[
+            1 +
+            Math.floor(
+              Math.random() *
+              6
+            )
+          ];
+
+        count++;
+
+        if (
+          count >
+          8
+        ) {
+
+          clearInterval(
+            timer
+          );
+
+          const result =
+            1 +
+            Math.floor(
+              Math.random() *
+              6
+            );
+
+          $("diceFace").textContent =
+            faces[result];
+
+          $("diceResult").textContent =
+            result +
+            " – " +
+            diceRules[result];
+
+        }
+
+      },
+      80
+    );
+
+}
+
+
+/* ======================
+   FESTBILDER
+====================== */
+
+$("photoInput")
+  .addEventListener(
+    "change",
+    function (event) {
+
+      const files =
+        [...event.target.files]
+          .slice(
+            0,
+            20
+          );
+
+      files.forEach(
+        function (file) {
+
+          if (
+            !file.type
+              .startsWith(
+                "image/"
+              ) ||
+            file.size >
+              6 *
+              1024 *
+              1024
+          ) {
+
+            return;
+
+          }
+
+          const reader =
+            new FileReader();
+
+          reader.onload =
+            function () {
+
+              const image =
+                document.createElement(
+                  "img"
+                );
+
+              image.src =
+                reader.result;
+
+              $("gallery")
+                .appendChild(
+                  image
+                );
+
+            };
+
+          reader.readAsDataURL(
+            file
+          );
+
+        }
+      );
+
+      event.target.value =
+        "";
+
+    }
+  );
+
+
+function clearPhotos() {
+
+  if (
+    confirm(
+      "Slette bildene som vises på denne enheten?"
+    )
+  ) {
+
+    $("gallery").innerHTML =
+      "";
+
+  }
+
+}
+
+
+/* ======================
+   START
+====================== */
+
+loadParty();
+
+drawSnake();
+
+drawKong();
+
+</script>
+
+</body>
+</html>
